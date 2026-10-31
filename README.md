@@ -12,7 +12,7 @@ Fe-Doped β-Ga₂O₃* (Salt Lake City, October 2026).
 - Generates journal-grade figures (300 DPI PNG + vector PDF)
 
 ## Key result
-A gold H-shaped split-ring resonator absorber on Fe:Ga₂O₃ (with ground plane) reaches 77.5%
+A gold H-shaped resonator absorber on Fe:Ga₂O₃ (with ground plane) reaches 77.5%
 reflection-amplitude modulation at 300.4 GHz between σ = 0 and 25 S/m, which is 95.0% in reflected power and 82.2% in
 absorption. Absorption flattens near σ ≈ 15 S/m.
 
