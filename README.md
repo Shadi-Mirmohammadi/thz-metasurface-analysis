@@ -1,7 +1,7 @@
 # THz Metasurface Modulator Analysis
 
-Automated analysis pipeline for terahertz metasurface modulators based on
-Fe:Ga₂O₃, processing HFSS simulation exports into publication-ready figures.
+Analysis notebook for terahertz metasurface modulators on Fe:Ga₂O₃. It turns
+HFSS simulation exports into figures.
 
 IRMMW-THz 2026 paper: *Optically Tunable Terahertz Metasurface Absorber Based on
 Fe-Doped β-Ga₂O₃* (Salt Lake City, October 2026).
@@ -9,7 +9,7 @@ Fe-Doped β-Ga₂O₃* (Salt Lake City, October 2026).
 ## What this does
 - Loads HFSS Floquet-port reflection sweeps across 13 conductivity states (σ = 0–30 S/m)
 - Automatically locates the resonance and computes reflection modulation depth (MD)
-- Generates journal-grade figures (300 DPI PNG + vector PDF)
+- Saves the figures as 300 DPI PNG and vector PDF
 
 ## Key result
 A gold H-shaped resonator absorber on Fe:Ga₂O₃ (with ground plane) reaches 77.5%
