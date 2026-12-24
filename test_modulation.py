@@ -43,6 +43,7 @@ def test_table_recovers_the_closed_form_at_resonance():
     assert table["S11"].to_numpy() == pytest.approx(s11, abs=1e-5)
     assert table["absorption"].to_numpy() == pytest.approx(absorbed, abs=1e-5)
     assert table["MD_amplitude"].to_numpy() == pytest.approx(100 * (1 - s11[0] / s11), abs=1e-2)
+    assert table["MD_power"].to_numpy() == pytest.approx(100 * (1 - (s11[0] / s11)**2), abs=1e-2)
     assert table["MD_absorption"].to_numpy() == pytest.approx(100 * (1 - absorbed / absorbed[0]), abs=1e-2)
 
 
@@ -74,6 +75,13 @@ def test_swapped_columns_are_refused(tmp_path):
     sweep.to_csv(tmp_path / "swapped.csv", index=False)
     with pytest.raises(ValueError, match="first column"):
         load_sweep(tmp_path / "swapped.csv")
+
+
+def test_state_without_a_point_at_the_resonance_is_refused():
+    data = load_sweep(CSV_FILE)
+    data.loc[data["sigma"] == 10, "freq"] += 0.5
+    with pytest.raises(ValueError, match="no point at 500 GHz for sigma = \\[10\\]"):
+        modulation_table(data)
 
 
 def test_command_line(tmp_path):

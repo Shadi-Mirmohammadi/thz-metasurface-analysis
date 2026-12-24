@@ -15,9 +15,14 @@ import pandas as pd
 def load_sweep(csv_file):
     """Read an HFSS reflection export: conductivity (S/m), frequency (GHz), |S11|."""
     data = pd.read_csv(csv_file)
+    if data.shape[1] != 3:
+        raise ValueError(f"expected three columns (conductivity, frequency, |S11|), the file has {data.shape[1]}")
+    frequency_header = data.columns[1]
     data.columns = ["sigma", "freq", "S11"]
     if not (data["sigma"] == 0).any():
         raise ValueError("the first column must be the conductivity and include sigma = 0")
+    if "GHz" not in frequency_header:
+        raise ValueError(f'the frequency must be in GHz, the header says "{frequency_header}"')
     if data["S11"].min() < 0 or data["S11"].max() > 1.01:
         raise ValueError("|S11| must lie between 0 and 1: export mag(S) from HFSS, not dB(S)")
     return data
@@ -44,8 +49,13 @@ def modulation_depth(value, dark):
 
 def modulation_table(data):
     """|S11|, absorption and the three modulation depths at the dark-state resonance."""
-    at_resonance = data[data["freq"] == find_resonance(data)]
+    resonance = find_resonance(data)
+    at_resonance = data[data["freq"] == resonance]
     s11 = at_resonance.set_index("sigma")["S11"].sort_index()
+    missing = sorted(set(data["sigma"]) - set(s11.index))
+    if missing:
+        raise ValueError(f"no point at {resonance:g} GHz for sigma = {missing}, "
+                         "export every state with the same frequencies")
     absorbed = absorption(s11)
     return pd.DataFrame({
         "S11": s11,
@@ -88,8 +98,11 @@ def main():
     parser.add_argument("--output", help="figure file (default: <csv name>_modulation.png)")
     args = parser.parse_args()
 
-    data = load_sweep(args.csv_file)
-    table = modulation_table(data)
+    try:
+        data = load_sweep(args.csv_file)
+        table = modulation_table(data)
+    except ValueError as error:
+        parser.error(str(error))
     print(f"{args.csv_file}: resonance at {find_resonance(data):.1f} GHz in the dark state")
     print(table.round(3).to_string())
 
