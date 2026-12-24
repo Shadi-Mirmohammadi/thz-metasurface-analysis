@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# HFSS exports stay out of the repository
+*.csv
+!synthetic_reflection.csv
+
+# figures written by modulation.py and the notebook
+*_modulation.png
+*_MD_vs_sigma.png
+*_MD_vs_sigma.pdf
