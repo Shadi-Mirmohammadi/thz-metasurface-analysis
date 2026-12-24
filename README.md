@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/Shadi-Mirmohammadi/thz-metasurface-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/Shadi-Mirmohammadi/thz-metasurface-analysis/actions/workflows/tests.yml)
 
-Python code that computes the modulation depth of a terahertz absorber from an HFSS reflection sweep. The absorber is an array of gold H-shaped resonators on Fe-doped β-Ga₂O₃ with a gold ground plane. It is designed to be switched by light, which raises the conductivity σ of the crystal.
+Python code that computes the modulation depth of a terahertz absorber from an HFSS reflection sweep. The absorber is an array of gold H-shaped resonators on Fe-doped β-Ga₂O₃ with a gold ground plane. It is designed to be switched by light, which raises the conductivity σ of the crystal (Jiang et al., *Photonics* 9, 233, 2022).
 
 ![Simulated absorption against frequency for six substrate conductivities](absorption_vs_conductivity.png)
 
@@ -48,9 +48,15 @@ An HFSS export needs three columns in this order: σ in S/m (including σ = 0), 
 
 ## How the numbers are computed
 
-1. The resonance is the frequency with the lowest |S11| in the dark state. Frequencies are used as exported (0.4 GHz step), without interpolation.
+1. The resonance is the frequency with the lowest |S11| in the dark state. Frequencies are used as exported (0.4 GHz step), without interpolation. The dark resonance is about 1.2 GHz wide, so its lowest point falls between two exported frequencies. The dark |S11| of 0.205 is therefore an upper limit, and the depths at 25 S/m are lower limits.
 2. The ground plane blocks transmission, so the absorption is 1 − |S11|².
 3. The modulation depth of a quantity x is |x − x_dark| / max(x, x_dark). The sign of the change is dropped. At 0.01 S/m |S11| is slightly lower than in the dark (0.185 against 0.205), which appears as a depth of 10% in `MD_vs_sigma.png`.
+
+## Limits of the model
+
+- The light is not simulated. σ is an input of the HFSS model, and it is the same everywhere in the crystal.
+- The crystal has no loss of its own in the model, so in the dark only the gold absorbs. The resonance is sensitive to small conductivities: at 1 S/m the absorption is 67.5%.
+- The crystal is described by one permittivity. Real β-Ga₂O₃ has a different one along each crystal axis.
 
 ## Synthetic sweep and tests
 
