@@ -18,9 +18,7 @@ Each curve is one substrate conductivity (figure from the IRMMW-THz 2026 poster)
 
 The depths are computed from unrounded values. From 15 to 30 S/m the absorption stays between 16.8% and 17.6%.
 
-<img src="MD_vs_sigma.png" width="430" alt="Modulation depth of the reflection amplitude against conductivity">
-
-Modulation depth of |S11| for the 13 conductivity states of the sweep, 0 to 30 S/m.
+The sweep has 13 conductivity states from 0 to 30 S/m. `MD_vs_sigma.png` shows the modulation depth of |S11| for all of them.
 
 ## Run it
 
@@ -52,7 +50,7 @@ An HFSS export needs three columns in this order: σ in S/m (including σ = 0), 
 
 1. The resonance is the frequency with the lowest |S11| in the dark state. Frequencies are used as exported (0.4 GHz step), without interpolation.
 2. The ground plane blocks transmission, so the absorption is 1 − |S11|².
-3. The modulation depth of a quantity x is |x − x_dark| / max(x, x_dark). The sign of the change is dropped. At 0.01 S/m |S11| is slightly lower than in the dark (0.185 against 0.205), which appears as a depth of 10% at the left edge of the plot above.
+3. The modulation depth of a quantity x is |x − x_dark| / max(x, x_dark). The sign of the change is dropped. At 0.01 S/m |S11| is slightly lower than in the dark (0.185 against 0.205), which appears as a depth of 10% in `MD_vs_sigma.png`.
 
 ## Synthetic sweep and tests
 
