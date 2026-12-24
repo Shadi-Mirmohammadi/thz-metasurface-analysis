@@ -1,0 +1,2 @@
+# leave the notebook with its saved figures out of the language statistics
+*.ipynb linguist-documentation
