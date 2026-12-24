@@ -1,5 +1,8 @@
 """Checks against closed-form results of the resonator model and the published numbers."""
 
+import subprocess
+import sys
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -71,3 +74,11 @@ def test_swapped_columns_are_refused(tmp_path):
     sweep.to_csv(tmp_path / "swapped.csv", index=False)
     with pytest.raises(ValueError, match="first column"):
         load_sweep(tmp_path / "swapped.csv")
+
+
+def test_command_line(tmp_path):
+    figure = tmp_path / "sweep.png"
+    run = subprocess.run([sys.executable, "modulation.py", CSV_FILE, "--output", str(figure)],
+                         check=True, capture_output=True, text=True)
+    assert f"resonance at {F0:.1f} GHz" in run.stdout
+    assert figure.stat().st_size > 0
